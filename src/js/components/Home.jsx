@@ -1,28 +1,45 @@
-import React from "react";
+import React, {useState} from "react";
 
 //include images into your bundle
 import rigoImage from "../../img/rigo-baby.jpg";
 
 //create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+	
+	const[tarea, setTarea] = useState("");
+	const[ul, setUl] = useState([]);
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+	const handleKeyDown = (e) =>{
+		let nuevoValor = e.target.value;
+		if(e.key === "Enter" && nuevoValor !== ""){
+			setUl([...ul, nuevoValor]);
+			setTarea("");
+		}
+	}
+
+	const eliminar = (indexAEliminar) =>{
+		setUl(ul.filter((_, index) => index !== indexAEliminar));
+	}
+
+	return (
+		<div className="container text-center">
+			<div className="col-10 form-floating mb-3 text-center">
+				<input type="text" className="form-control text-center" id="floatingInput" placeholder="METETUTAREA" onChange={(e)=>{setTarea(e.target.value)}} onKeyDown={handleKeyDown} value={tarea}/>
+				<label htmlFor="floatingInput">METETUTAREA:</label>
+				<ul className="list-group">
+					{ul.map((tareas, index) => (
+					<li className="list-group-item text-center display-flex space-between" key={index}>{tareas} <button type="button" className="btn btn-primary" onClick={() => eliminar(index)}>x</button></li>
+					))}
+					
+				</ul>
+				<p>{ul.length}: Item Left.</p>
+			</div>
+
 		</div>
 	);
 };
 
 export default Home;
+
+//<ul >
+//</ul>  >An item</li>
